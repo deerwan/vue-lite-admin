@@ -226,7 +226,7 @@ docker build -t vue-lite-admin .
 docker run -d -p 8080:80 vue-lite-admin
 ```
 
-镜像分两个阶段：`node:24-alpine` 里构建，产物拷进 `nginx:stable-alpine`。`nginx.conf` 已经配好单页应用回退、gzip 和带哈希的静态资源长缓存，接口反向代理的写法在里面以注释给出了示例。
+镜像分两个阶段：`node:24-alpine` 里构建，产物拷进 `nginx:stable-alpine`。`nginx.conf` 已经配好单页应用回退、gzip、带哈希的静态资源长缓存和基础安全响应头，HSTS/CSP 与接口反向代理的写法在里面以注释给出了示例。
 
 环境变量在构建时读取。如果同一份镜像要部署到不同环境，把会变的配置留给 `VITE_API_BASE_URL` 这类稳定的相对路径，或者用 nginx 做转发。
 

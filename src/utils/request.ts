@@ -277,10 +277,17 @@ export function createRequest(options: CreateRequestOptions): HttpClient {
 
       // 业务失败时后端也可能返回 200 + JSON
       if (blob.type.includes('json')) {
-        const body = JSON.parse(await blob.text()) as ApiResponse
-        const message = body.message || '下载失败'
+        let message = '下载失败'
+        let code: number | undefined
+        try {
+          const body = JSON.parse(await blob.text()) as ApiResponse
+          message = body.message || message
+          code = body.code
+        } catch {
+          // 响应体不是合法 JSON，使用兜底提示，避免抛原生异常绕过 ApiError
+        }
         notifyError(message, config)
-        throw new ApiError(message, { code: body.code })
+        throw new ApiError(message, { code })
       }
 
       saveBlob(blob, fileName ?? getFilename(response.headers['content-disposition'], url))

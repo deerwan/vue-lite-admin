@@ -151,16 +151,31 @@ test.describe('业务页面', () => {
     await expect(page.getByRole('heading', { name: '页面不存在' })).toBeVisible()
   })
 
-  test('切换暗色模式并刷新后保持', async ({ page }) => {
+  test('通过设置面板切换深色主题并刷新后保持', async ({ page }) => {
     await page.goto('/login')
     await login(page)
     await expect(page).toHaveURL(atPath('/dashboard'))
 
-    await page.getByRole('button', { name: '切换到暗色模式' }).click()
+    await page.getByRole('button', { name: '设置' }).click()
+    await page.getByRole('radio', { name: '深色' }).click()
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
 
     await page.reload()
 
     await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+  })
+
+  test('默认的自动模式跟随系统深浅色偏好', async ({ page }) => {
+    // 全新的浏览器上下文里没有本地偏好，主题处于默认的“自动”模式
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/login')
+    await login(page)
+    await expect(page).toHaveURL(atPath('/dashboard'))
+
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+
+    // 系统切换到浅色时，自动模式应随之取消暗色，且无需刷新
+    await page.emulateMedia({ colorScheme: 'light' })
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
   })
 })

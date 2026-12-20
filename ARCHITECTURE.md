@@ -127,7 +127,7 @@ Mock 的判断条件直接写 `import.meta.env.DEV`，生产构建会把它替�
 | -------- | ------------------------------------ |
 | `user`   | token、用户信息、登录和退出          |
 | `access` | 权限码、角色、菜单、需要缓存的页面名 |
-| `app`    | 侧栏折叠、暗色模式                   |
+| `app`    | 侧栏折叠、主题模式（浅色/深色/自动） |
 
 `src/stores/session.ts` 提供跨 store 的两个操作：`resetSession()` 和 `logout(router)`。
 
@@ -169,7 +169,7 @@ Mock 通过 Service Worker 接管请求，所以必须在路由之前启动（�
 ## 样式与主题
 
 - 全局样式只有 `src/assets/styles/index.css` 一个文件，布局尺寸、侧栏配色都用 CSS 变量定义在 `:root`
-- 暗色模式沿用 Element Plus 的方案：`html` 上加 `dark` 类。`index.html` 里有一段内联脚本在挂载前恢复这个类，避免刷新时闪白
+- 主题有浅色、深色、自动（跟随系统）三态，由 `useAppStore` 的 `themeMode` 决定。暗色沿用 Element Plus 的方案：`html` 上加 `dark` 类。`index.html` 里有一段内联脚本在挂载前恢复这个类，避免刷新时闪白
 - 主题色覆盖写在 `:root` 和 `html.dark` 两处，因为 Element Plus 的暗色主题会重设主色
 - Element Plus 使用全量样式、组件显式引入。全量样式压缩后约 50 kB（gzip），换来的是不需要额外的按需引入插件
 

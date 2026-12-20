@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowDown, Expand, Fold, Moon, Sunny, SwitchButton } from '@element-plus/icons-vue'
+import { ArrowDown, Expand, Fold, SwitchButton } from '@element-plus/icons-vue'
 import {
   ElAvatar,
   ElButton,
@@ -16,11 +16,12 @@ import { useAppStore } from '@/stores/app'
 import { logout } from '@/stores/session'
 import { useUserStore } from '@/stores/user'
 import LayoutBreadcrumb from './LayoutBreadcrumb.vue'
+import LayoutSettings from './LayoutSettings.vue'
 
 const router = useRouter()
 const appStore = useAppStore()
 const userStore = useUserStore()
-const { sidebarCollapsed, isDark } = storeToRefs(appStore)
+const { sidebarCollapsed } = storeToRefs(appStore)
 const { userInfo } = storeToRefs(userStore)
 
 const displayName = computed(() => userInfo.value?.nickname || userInfo.value?.username || '')
@@ -53,20 +54,6 @@ function handleCommand(command: string | number | object) {
     </div>
 
     <div class="header-actions">
-      <ElTooltip :content="isDark ? '切换到亮色模式' : '切换到暗色模式'" placement="bottom">
-        <ElButton
-          text
-          circle
-          :aria-label="isDark ? '切换到亮色模式' : '切换到暗色模式'"
-          @click="appStore.toggleDark()"
-        >
-          <ElIcon :size="18">
-            <Sunny v-if="isDark" />
-            <Moon v-else />
-          </ElIcon>
-        </ElButton>
-      </ElTooltip>
-
       <ElDropdown trigger="click" @command="handleCommand">
         <span class="header-user">
           <ElAvatar :size="30" :src="userInfo?.avatar">{{ initial }}</ElAvatar>
@@ -82,6 +69,8 @@ function handleCommand(command: string | number | object) {
           </ElDropdownMenu>
         </template>
       </ElDropdown>
+
+      <LayoutSettings />
     </div>
   </header>
 </template>

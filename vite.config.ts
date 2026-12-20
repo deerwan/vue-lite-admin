@@ -30,5 +30,26 @@ export default defineConfig(({ command, mode }) => {
         ? { [apiBaseUrl]: { target: env.VITE_PROXY_TARGET, changeOrigin: true } }
         : undefined,
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // 把不常变动的运行库拆成独立 chunk，发版后浏览器可以继续命中长缓存。
+          // 不拆 element-plus：它按页面懒加载，集中成一块反而会加大首屏体积
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return
+            if (id.includes('/axios/')) return 'axios'
+            if (
+              id.includes('/vue/') ||
+              id.includes('@vue/') ||
+              id.includes('vue-router') ||
+              id.includes('pinia')
+            ) {
+              return 'vue-vendor'
+            }
+            return
+          },
+        },
+      },
+    },
   }
 })
