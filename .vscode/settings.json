@@ -1,0 +1,15 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "tsconfig.json": "tsconfig.*.json, env.d.ts",
+    "vite.config.*": "vitest.config.*, playwright.config.*",
+    "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .oxlintrc.json, eslint.config.*, .prettierrc.*, .prettierignore, lefthook.yml, commitlint.config.ts, .editorconfig, renovate.json"
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "eslint.useFlatConfig": true,
+  "files.eol": "\n"
+}

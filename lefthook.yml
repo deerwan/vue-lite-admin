@@ -1,0 +1,33 @@
+# 钩子分工（配置说明：https://lefthook.dev/configuration/）
+# - pre-commit：只处理暂存文件，秒级完成。
+# - pre-push：全量类型检查。紧急时可用 `LEFTHOOK=0 git push` 跳过。
+
+pre-commit:
+  jobs:
+    - name: oxlint
+      glob: '*.{vue,ts,mts}'
+      run: pnpm exec oxlint --fix {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: '*.{vue,ts,mts}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    - name: prettier
+      glob: '*.{vue,ts,mts,json,css,md,yml,yaml,html}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+
+pre-push:
+  jobs:
+    - name: type-check
+      run: pnpm type-check
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+post-merge:
+  commands:
+    install:
+      run: pnpm install

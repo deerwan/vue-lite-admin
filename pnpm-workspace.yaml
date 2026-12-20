@@ -1,0 +1,4 @@
+# pnpm 设置。pnpm 默认不执行依赖的安装脚本，需要的话在这里逐个放行
+allowBuilds:
+  # lefthook 需要在安装时写入 git hooks
+  lefthook: true

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on Monday"],
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "非破坏性升级合并成一个 PR，减少打扰",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "non-major updates"
+    }
+  ]
+}
